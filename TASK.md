@@ -1,65 +1,83 @@
-# Vartotojų API -CRUD
+# Personal services platform project
 
-- git/Github/readme (1pt)
-  - git - kiekvienas prasmingas pakeitimas atskirame commit'e;
-  - readme - su pavyzdžiais kaip naudoti jūsų API ir kartu pateikti pavyzdinius gražinamus rezultatus;
-- nuorodos struktūra `/api/user` (1pt);
-- visos kitos nuorodos gražina `404` (1pt);
-- sukurti elementą `POST: /api/user` (1pt);
-  - kuriant elementą pridėti įrašymo datą ir unikalų ID (1pt);
-  - JSON išsaugoti, kaip failą;
-- gauti elemento informaciją `GET: /api/user/[ID]` (1pt);
-  - password negalima gražinti;
-- gauti elemento informaciją `GET: /api/user-by-email/[EMAIL]` (1pt);
-  - password negalima gražinti;
-- atnaujinti elementą `PUT: /api/user` (1pt);
-- atnaujinti elementą `PUT: /api/user-email` (1pt);
-- ištrinti elementą `DELETE: /api/user[ID]` (1pt);
+## CLIENT PAGES/LOGIC
 
-## How to use
+### Base structure for all pages:
 
-**POST: /api/user**
+-   Header (logo + nav:)
+    -   if user is not logged in: Home, Services, Register, Login
+    -   if user is logged in: Home, Account, Logout
+-   CUSTOM MAIN CONTENT
+-   Footer
 
-Request object:
+### Home page
 
-```json
-{
-  "name": "Jonas",
-  "email": "jonas@jonas.lt",
-  "pasword": "supersecretpassword",
-  "age": 99
-}
-```
+-   basic home page content
+-   all users public services
+    -   render on: server vs. client (to be determined in the future)
+    -   random 6
 
-Resposnse object, if all goes well:
+### Services page
 
-```json
-{
-  "status": true,
-  "message": "User created "
-}
-```
+-   all services
+    -   list ordered by: name (az/za), price(09/90)
+    -   default: price 09
 
-Resposnse object, if any error:
+### 404
 
-```json
-{
-  "status": false,
-  "message": "User already exists, dublicate email"
-}
-```
+-   basic 404 page content
 
-**GET: /api/user[ID]**
+### Register page
 
-Response object:
+-   Form: name, email, password
+-   fetch()
+-   basic validation
 
-- excluding password
+### Login page
 
-```json
-{
-  "id": 3,
-  "name": "Jonas",
-  "email": "jonas@jonas.lt",
-  "created-at": "2026-03-09 12:46:43"
-}
-```
+-   Form: email, password
+-   fetch()
+-   basic validation
+
+### Logout page
+
+-   button for logout action (confirmation)
+
+### Account page
+
+-   my services list:
+    -   service name
+    -   price
+    -   toggle
+    -   edit
+    -   delete
+-   create new
+
+### Account: create service page
+
+- form: service name, price, toggle
+
+### Account: update service page
+
+- form: service name, price, toggle
+
+## SERVER LOGIC
+
+### Registration API
+
+-   super strict vadilation
+-   save into JSON
+
+### Login API
+
+-   super strict vadilation
+
+### User Service API
+
+- get list
+- get single service info
+- create single service
+- update single service
+- delete single service
+- toggle single service visibility (disable/enable)
+
