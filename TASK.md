@@ -1,4 +1,4 @@
-# Personal services platform project
+# Personal service platform project
 
 ## CLIENT PAGES/LOGIC
 
